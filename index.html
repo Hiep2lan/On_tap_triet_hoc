@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Triết Học Mác – Lênin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- TRANG CHỦ: CHỌN CHƯƠNG / BÀI / TRỘN ĐỀ -->
+    <section id="home-view">
+      <header class="page-header">
+        <div>
+          <h1>Ôn Tập Triết Học Mác – Lênin</h1>
+          <p class="subtitle">Tổng hợp 222 câu trắc nghiệm · 3 chương · 10 bài</p>
+        </div>
+        <div class="header-actions" id="wrong-bank-box" hidden>
+          <button id="practice-wrong-btn" class="btn btn-danger-outline" type="button">
+            Ôn lại câu từng sai (<span id="wrong-count">0</span>)
+          </button>
+          <button id="clear-history-btn" class="btn-link" type="button" title="Xóa lịch sử đã lưu">Xóa lịch sử</button>
+        </div>
+      </header>
+
+      <!-- TÙY CHỌN CHUNG -->
+      <div class="panel settings-bar">
+        <span class="settings-label">Tùy chọn khi vào bài:</span>
+        <label class="checkbox-label">
+          <input type="checkbox" id="opt-shuffle-q">
+          <span>Đảo thứ tự câu hỏi</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="opt-shuffle-a">
+          <span>Đảo vị trí đáp án A/B/C/D</span>
+        </label>
+      </div>
+
+      <!-- TAB CHUYỂN NHANH GIỮA THEO CHƯƠNG & TRỘN CÂU HỎI -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="tab-chapters" type="button">Theo Chương & Bài</button>
+        <button class="tab-btn" data-tab="tab-mix" type="button">Trộn Câu Hỏi Các Chương</button>
+      </div>
+
+      <!-- NỘI DUNG TAB 1: DANH SÁCH CHƯƠNG VÀ BÀI -->
+      <div id="tab-chapters" class="tab-content active">
+        <div id="chapters-list" class="chapters-grid"></div>
+      </div>
+
+      <!-- NỘI DUNG TAB 2: TRỘN CÂU HỎI / ĐỀ THI TỔNG HỢP -->
+      <div id="tab-mix" class="tab-content">
+        <div class="panel mix-panel">
+          <h2>Tạo đề trộn từ nhiều chương</h2>
+          <p class="hint">Chọn các chương muốn kết hợp, số lượng câu hỏi và chế độ làm bài.</p>
+
+          <div class="form-group">
+            <label class="group-title">1. Chọn chương muốn trộn:</label>
+            <div id="mix-chapters-options" class="check-cards"></div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="group-title" for="mix-count">2. Số lượng câu hỏi:</label>
+              <select id="mix-count" class="select-input">
+                <option value="20">20 câu</option>
+                <option value="40" selected>40 câu</option>
+                <option value="50">50 câu</option>
+                <option value="60">60 câu</option>
+                <option value="100">100 câu</option>
+                <option value="all">Tất cả câu của chương đã chọn</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="group-title" for="mix-time">3. Thời gian thi (chế độ Làm bài thi):</label>
+              <select id="mix-time" class="select-input">
+                <option value="15">15 phút</option>
+                <option value="30" selected>30 phút</option>
+                <option value="45">45 phút</option>
+                <option value="60">60 phút</option>
+                <option value="90">90 phút</option>
+                <option value="0">Không giới hạn thời gian</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="mix-available-info" class="available-info"></p>
+
+          <div class="mix-actions">
+            <button id="start-mix-practice" class="btn btn-primary" type="button">Bắt đầu Ôn tập (Trộn)</button>
+            <button id="start-mix-exam" class="btn btn-accent" type="button">Bắt đầu Làm bài thi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÀN HÌNH LÀM BÀI (ÔN TẬP HOẶC THI) -->
+    <section id="quiz-view" hidden>
+      <div class="quiz-topbar">
+        <div class="topbar-left">
+          <button id="back-home-btn" class="btn btn-ghost" type="button">← Trang chủ</button>
+          <div class="quiz-meta">
+            <span id="quiz-mode-badge" class="mode-badge">Ôn tập</span>
+            <strong id="quiz-title">Chương I · Bài 1</strong>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span id="quiz-progress-text" class="stat-pill">0 / 20</span>
+          <span id="quiz-timer" class="stat-pill timer-pill" hidden>30:00</span>
+          <button id="toggle-map-btn" class="btn btn-outline btn-sm" type="button">Bảng câu</button>
+          <button id="restart-quiz-btn" class="btn btn-outline btn-sm" type="button" hidden>Làm lại</button>
+          <button id="submit-exam-btn" class="btn btn-accent btn-sm" type="button" hidden>Nộp bài</button>
+        </div>
+      </div>
+
+      <!-- BẢNG ĐIỀU HƯỚNG NHANH CÁC CÂU -->
+      <div id="question-map-panel" class="panel map-panel" hidden>
+        <div class="map-header">
+          <span>Danh sách câu hỏi (bấm số để chuyển nhanh):</span>
+          <div class="map-legend">
+            <span><i class="dot dot-empty"></i> Chưa làm</span>
+            <span id="legend-selected" hidden><i class="dot dot-selected"></i> Đã chọn</span>
+            <span><i class="dot dot-correct"></i> Đúng</span>
+            <span><i class="dot dot-wrong"></i> Sai</span>
+          </div>
+        </div>
+        <div id="question-map-grid" class="map-grid"></div>
+      </div>
+
+      <!-- KẾT QUẢ TỔNG KẾT (HIỆN KHI NỘP BÀI THI HOẶC HOÀN THÀNH ÔN TẬP) -->
+      <div id="result-summary" class="panel result-panel" hidden></div>
+
+      <!-- THANH LỌC CÂU SAU KHI LÀM -->
+      <div id="filter-bar" class="filter-bar" hidden>
+        <span>Hiển thị:</span>
+        <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+        <button class="filter-btn" data-filter="wrong" type="button">Câu sai / Chưa làm</button>
+        <button class="filter-btn" data-filter="correct" type="button">Câu đúng</button>
+      </div>
+
+      <!-- DANH SÁCH THẺ CÂU HỎI -->
+      <div id="questions-list" class="questions-list"></div>
+    </section>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
